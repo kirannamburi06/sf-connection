@@ -1,3 +1,13 @@
 spring:
   application:
     name: SFConnection
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ems
+    username: postgres
+    password: postgres
+
+salesforce:
+  username: kiran.namburi.3641515a5980@agentforce.com
+  password: DurgaKiran@2006lxlctOdMLCCUNRFUkho16x14A
+  auth-endpoint: https://login.salesforce.com/services/Soap/u/64.0
