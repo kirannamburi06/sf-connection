@@ -1,6 +1,7 @@
 package com.kiran.SFConnection.service;
 
 import com.kiran.SFConnection.entity.SalesforceOrg;
+import com.kiran.SFConnection.repository.SalesforceOrgRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.util.Map;
 
@@ -16,8 +18,10 @@ import java.util.Map;
 public class SalesforceTokenRefreshService {
 
     private final WebClient webClient = WebClient.create();
+    private final SalesforceOrgRepository orgRepository;
 
     public String getAccessToken(SalesforceOrg salesforceOrg) {
+
 
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
 
@@ -34,7 +38,15 @@ public class SalesforceTokenRefreshService {
                 .bodyToMono(Map.class)
                 .block();
 
+        String newRefreshToken = (String) response.get("refresh_token");
+
+        if (newRefreshToken != null && !newRefreshToken.equals(salesforceOrg.getRefreshToken())) {
+            salesforceOrg.setRefreshToken(newRefreshToken);
+            orgRepository.save(salesforceOrg);
+        }
+
         return (String) response.get("access_token");
+
 
     }
 

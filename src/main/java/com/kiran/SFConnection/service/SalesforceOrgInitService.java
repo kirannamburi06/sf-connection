@@ -16,11 +16,8 @@ public class SalesforceOrgInitService {
 
     public String initiateRegistration(OrgRegistrationRequestDTO dto) {
 
-        if(orgRepository.existsByOrgName(dto.getOrgName())){
-            throw new RuntimeException("Org already registered");
-        }
-
-        SalesforceOrg org = new SalesforceOrg();
+        SalesforceOrg org = orgRepository.findByOrgName(dto.getOrgName())
+                .orElseGet(SalesforceOrg::new);
 
         org.setOrgName(dto.getOrgName());
         org.setOrgType(dto.getOrgType());

@@ -1,9 +1,11 @@
 package com.kiran.SFConnection.controller;
 
+import com.kiran.SFConnection.dto.ContactResponseDTO;
 import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
 import com.kiran.SFConnection.enums.OrgType;
 import com.kiran.SFConnection.service.SalesforceMetadataService;
 import com.kiran.SFConnection.service.SalesforceOrgInitService;
+import com.kiran.SFConnection.service.SalesforcePartnerService;
 import com.sforce.soap.metadata.DescribeMetadataObject;
 import com.sforce.soap.metadata.DescribeMetadataResult;
 import com.sforce.ws.ConnectionException;
@@ -23,6 +25,7 @@ public class SalesforceOrgController {
 
     private final SalesforceOrgInitService orgInitService;
     private final SalesforceMetadataService metadataService;
+    private final SalesforcePartnerService partnerService;
 
     /*@PostMapping("/init")
     public ResponseEntity<Void> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
@@ -70,6 +73,15 @@ public class SalesforceOrgController {
                 .toList();
 
         return ResponseEntity.status(200).body(response);
+
+    }
+
+    @GetMapping("/objects/contact")
+    public ResponseEntity<List<ContactResponseDTO>> getContacts(@RequestParam String orgName) throws ConnectionException {
+
+        return ResponseEntity.status(200).body(
+                partnerService.getContacts(orgName)
+        );
 
     }
 }
