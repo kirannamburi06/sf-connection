@@ -9,5 +9,8 @@ spring:
 
 salesforce:
   username: kiran.namburi.3641515a5980@agentforce.com
-  password: DurgaKiran@2006lxlctOdMLCCUNRFUkho16x14A
-  auth-endpoint: https://login.salesforce.com/services/Soap/u/64.0
+  password: DurgaKiran@2006
+  auth-endpoint: https://login.salesforce.com/services/oauth2/token
+  consumer-key: 3MVG97L7PWbPq6Uwby57TFxwU7yxPf3TKi1V3KIy0amcQwwsz60z95JqsJnyye0PI6T5ExokIbKs_ypFDxwde
+  consumer-secret: C1BBA2DCC6CF8FE5A6314F68B38EBA00E7666085C4CB9D978B205EC65C659A60
+  security-token: smgO7TE8wxOxvZWkJxihr83U

@@ -18,5 +18,8 @@ public class SalesforceProperties {
     private String username;
     private String password;
     private String authEndpoint;
+    private String consumerKey;
+    private String consumerSecret;
+    private String securityToken;
 
 }
