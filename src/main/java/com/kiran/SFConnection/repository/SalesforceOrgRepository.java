@@ -8,5 +8,5 @@ import java.util.Optional;
 public interface SalesforceOrgRepository extends JpaRepository<SalesforceOrg, Long> {
 
     Optional<SalesforceOrg> findByOrgName(String orgName);
-
+    boolean existsByOrgName(String orgName);
 }

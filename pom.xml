@@ -99,6 +99,11 @@
             <artifactId>force-partner-api</artifactId>
             <version>${force.partner.api.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.force.api</groupId>
+            <artifactId>force-metadata-api</artifactId>
+            <version>${force-metadata-api.version}</version>
+        </dependency>
 
 	</dependencies>
 

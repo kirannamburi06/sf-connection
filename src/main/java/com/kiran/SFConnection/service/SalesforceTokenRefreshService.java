@@ -27,7 +27,7 @@ public class SalesforceTokenRefreshService {
         formData.add("refresh_token", salesforceOrg.getRefreshToken());
 
         Map response = webClient.post()
-                .uri(salesforceOrg.getAuthEndpoint())
+                .uri(salesforceOrg.getAuthEndpoint() + "/services/oauth2/token")
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                 .body(BodyInserters.fromFormData(formData))
                 .retrieve()

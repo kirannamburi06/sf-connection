@@ -2,12 +2,19 @@ package com.kiran.SFConnection.controller;
 
 import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
 import com.kiran.SFConnection.enums.OrgType;
+import com.kiran.SFConnection.service.SalesforceMetadataService;
 import com.kiran.SFConnection.service.SalesforceOrgInitService;
+import com.sforce.soap.metadata.DescribeMetadataObject;
+import com.sforce.soap.metadata.DescribeMetadataResult;
+import com.sforce.ws.ConnectionException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/orgs")
@@ -15,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 public class SalesforceOrgController {
 
     private final SalesforceOrgInitService orgInitService;
+    private final SalesforceMetadataService metadataService;
 
     /*@PostMapping("/init")
     public ResponseEntity<Void> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
@@ -26,11 +34,14 @@ public class SalesforceOrgController {
     }*/
 
     @GetMapping("/init")
-    public ResponseEntity<Void> initRegistration(@RequestParam String orgName,
-                                                 @RequestParam OrgType orgType,
-                                                 @RequestParam String authEndpoint,
-                                                 @RequestParam String consumerKey,
-                                                 @RequestParam String consumerSecret) {
+    public ResponseEntity<Void> initRegistration(
+             @RequestParam String orgName,
+             @RequestParam OrgType orgType,
+             @RequestParam String authEndpoint,
+             @RequestParam String consumerKey,
+             @RequestParam String consumerSecret
+    ) {
+
         OrgRegistrationRequestDTO dto = new OrgRegistrationRequestDTO();
         dto.setOrgName(orgName);
         dto.setOrgType(orgType);
@@ -40,8 +51,25 @@ public class SalesforceOrgController {
 
         String authorizeUrl = orgInitService.initiateRegistration(dto);
 
-        return ResponseEntity.status(HttpStatus.FOUND)
+        return ResponseEntity.status(302)
                 .header(HttpHeaders.LOCATION, authorizeUrl)
                 .build();
+
+    }
+
+    @GetMapping("/metadata/describe")
+    public ResponseEntity<List<String>> describeMetadata(
+            @RequestParam String orgName,
+            @RequestParam String apiVersion
+    ) throws ConnectionException {
+
+        DescribeMetadataResult metadataResult = metadataService.describeMetadata(orgName, apiVersion);
+
+        List<String> response = Arrays.stream(metadataResult.getMetadataObjects())
+                .map(DescribeMetadataObject::getXmlName)
+                .toList();
+
+        return ResponseEntity.status(200).body(response);
+
     }
 }
