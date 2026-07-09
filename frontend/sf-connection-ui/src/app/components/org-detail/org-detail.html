@@ -1,0 +1,13 @@
+<div class="container mt-4">
+  <h4>{{ orgName }} — Metadata Types</h4>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else {
+    <ul class="list-group">
+      @for (type of metadataTypes(); track type) {
+        <li class="list-group-item">{{ type }}</li>
+      }
+    </ul>
+  }
+</div>

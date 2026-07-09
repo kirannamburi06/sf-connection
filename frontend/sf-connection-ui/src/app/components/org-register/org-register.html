@@ -1,0 +1,47 @@
+<div class="container mt-4" style="max-width: 500px">
+  <h4 class="mb-3">Register Org</h4>
+
+  <form (ngSubmit)="submit()">
+    <div class="mb-2">
+      <label class="form-label">Org Name</label>
+      <input class="form-control" [(ngModel)]="orgName" name="orgName" required />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Org Type</label>
+      <select
+        class="form-select"
+        [ngModel]="orgType()"
+        (ngModelChange)="orgType.set($event)"
+        name="orgType"
+      >
+        <option value="DEV">DEV</option>
+        <option value="SANDBOX">SANDBOX</option>
+        <option value="PRODUCTION">PRODUCTION</option>
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Auth Endpoint</label>
+      <input class="form-control" [value]="authEndpoint()" readonly />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Consumer Key</label>
+      <input class="form-control" [(ngModel)]="consumerKey" name="consumerKey" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Consumer Secret</label>
+      <input
+        class="form-control"
+        type="password"
+        [(ngModel)]="consumerSecret"
+        name="consumerSecret"
+        required
+      />
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">Connect to Salesforce (OAuth)</button>
+  </form>
+</div>
