@@ -1,5 +1,6 @@
 package com.kiran.SFConnection.controller;
 
+import com.kiran.SFConnection.dto.AuthorizationURLResponseDTO;
 import com.kiran.SFConnection.dto.ContactResponseDTO;
 import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
 import com.kiran.SFConnection.dto.OrgResponseDTO;
@@ -39,16 +40,16 @@ public class SalesforceOrgController {
 
     }
 
-    /*@PostMapping("/init")
-    public ResponseEntity<Void> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
+    @PostMapping("/init")
+    public ResponseEntity<AuthorizationURLResponseDTO> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
         String authorizeUrl = orgInitService.initiateRegistration(dto);
 
-        return ResponseEntity.status(HttpStatus.FOUND)
-                .header(HttpHeaders.LOCATION, authorizeUrl)
-                .build();
-    }*/
+        return ResponseEntity.status(200).body(
+                new AuthorizationURLResponseDTO(authorizeUrl)
+        );
+    }
 
-    @GetMapping("/init")
+    /*@GetMapping("/init")
     public ResponseEntity<Void> initRegistration(
              @RequestParam String orgName,
              @RequestParam OrgType orgType,
@@ -70,7 +71,7 @@ public class SalesforceOrgController {
                 .header(HttpHeaders.LOCATION, authorizeUrl)
                 .build();
 
-    }
+    }*/
 
     @GetMapping("/metadata/describe")
     public ResponseEntity<List<String>> describeMetadata(
