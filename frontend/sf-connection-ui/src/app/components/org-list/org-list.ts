@@ -17,4 +17,12 @@ export class OrgListComponent implements OnInit {
   ngOnInit(): void {
     this.orgService.getAllOrgs().subscribe((data) => this.orgs.set(data));
   }
+
+  unregister(orgName: string): void {
+    if (!confirm(`Unregister ${orgName}?`)) return;
+
+    this.orgService.unregisterOrg(orgName).subscribe(() => {
+      this.orgs.update((list) => list.filter((o) => o.orgName !== orgName));
+    });
+  }
 }

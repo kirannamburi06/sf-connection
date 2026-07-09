@@ -19,4 +19,8 @@ export class OrgService {
   registerOrg(request: RegisterOrgRequest): Observable<RegisterOrgResponse> {
     return this.http.post<RegisterOrgResponse>(`${this.baseUrl}/init`, request);
   }
+
+  unregisterOrg(orgName: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${orgName}`);
+  }
 }
