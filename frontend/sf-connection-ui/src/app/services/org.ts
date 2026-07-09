@@ -3,6 +3,8 @@ import { inject, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
 import { SalesforceOrg } from '../models/salesforce-org';
+import { RegisterOrgRequest } from '../models/register-org-request';
+import { RegisterOrgResponse } from '../models/register-org-response';
 
 @Service()
 export class OrgService {
@@ -14,21 +16,7 @@ export class OrgService {
     return this.http.get<SalesforceOrg[]>(this.baseUrl);
   }
 
-  registerOrg(
-    orgName: string,
-    orgType: string,
-    authEndpoint: string,
-    consumerKey: string,
-    consumerSecret: string,
-  ): void {
-    const params = new URLSearchParams({
-      orgName,
-      orgType,
-      authEndpoint,
-      consumerKey,
-      consumerSecret,
-    });
-
-    window.location.href = `${this.baseUrl}/init?${params.toString()}`;
+  registerOrg(request: RegisterOrgRequest): Observable<RegisterOrgResponse> {
+    return this.http.post<RegisterOrgResponse>(`${this.baseUrl}/init`, request);
   }
 }

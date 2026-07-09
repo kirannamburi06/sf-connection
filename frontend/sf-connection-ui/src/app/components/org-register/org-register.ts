@@ -18,12 +18,21 @@ export class OrgRegister {
   consumerSecret = '';
 
   submit(): void {
-    this.orgService.registerOrg(
-      this.orgName,
-      this.orgType,
-      this.authEndpoint,
-      this.consumerKey,
-      this.consumerSecret,
-    );
+    this.orgService
+      .registerOrg({
+        orgName: this.orgName,
+        orgType: this.orgType,
+        authEndpoint: this.authEndpoint,
+        consumerKey: this.consumerKey,
+        consumerSecret: this.consumerSecret,
+      })
+      .subscribe({
+        next: (response) => {
+          window.location.href = response.authorizationUrl;
+        },
+        error: (err) => {
+          console.error('Registration failed', err);
+        },
+      });
   }
 }
