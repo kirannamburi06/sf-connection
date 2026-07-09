@@ -36,7 +36,9 @@ public class SalesforceOrgService {
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
                 .orElseThrow(() -> new RuntimeException("Org not found: " + orgName));
 
-        revokeToken(org);
+        if(org.getStatus().equals("CONNECTED")) {
+            revokeToken(org);
+        }
 
         orgRepository.delete(org);
 
