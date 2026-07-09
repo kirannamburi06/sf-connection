@@ -1,23 +1,44 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
+########################################
+# Backend (Spring Boot)
+########################################
+
+backend/HELP.md
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+########################################
+# Frontend (Angular)
+########################################
+
+frontend/employee-management-ui/node_modules/
+frontend/employee-management-ui/.angular/
+frontend/employee-management-ui/dist/
+frontend/employee-management-ui/coverage/
+
+########################################
+# IDEs
+########################################
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### Spring Tool Suite ###
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 .sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
 
 ### NetBeans ###
 /nbproject/private/
@@ -29,9 +50,13 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+########################################
+# Environment Files
+########################################
 
-mvnw
-mvnw.cmd
-.mvn
+########################################
+# Operating System
+########################################
+
+.DS_Store
+Thumbs.db
