@@ -22,7 +22,7 @@ public class SalesforceOAuthCallbackService {
 
     private static final String REDIRECT_URI = "http://localhost:8080/oauth/callback";
 
-    public String completeRegistration(String code, String orgName) {
+    public void completeRegistration(String code, String orgName) {
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
                 .orElseThrow(() -> new RuntimeException("No pending org found: " + orgName));
 
@@ -33,7 +33,6 @@ public class SalesforceOAuthCallbackService {
         org.setStatus("CONNECTED");
         orgRepository.save(org);
 
-        return "Org '" + orgName + "' connected successfully! You can close this tab.";
     }
 
     private Map exchangeCodeForTokens(String code, SalesforceOrg org) {

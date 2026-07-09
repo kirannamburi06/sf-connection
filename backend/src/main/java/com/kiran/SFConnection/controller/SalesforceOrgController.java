@@ -2,9 +2,11 @@ package com.kiran.SFConnection.controller;
 
 import com.kiran.SFConnection.dto.ContactResponseDTO;
 import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
+import com.kiran.SFConnection.dto.OrgResponseDTO;
 import com.kiran.SFConnection.enums.OrgType;
 import com.kiran.SFConnection.service.SalesforceMetadataService;
 import com.kiran.SFConnection.service.SalesforceOrgInitService;
+import com.kiran.SFConnection.service.SalesforceOrgService;
 import com.kiran.SFConnection.service.SalesforcePartnerService;
 import com.sforce.soap.metadata.DescribeMetadataObject;
 import com.sforce.soap.metadata.DescribeMetadataResult;
@@ -26,6 +28,16 @@ public class SalesforceOrgController {
     private final SalesforceOrgInitService orgInitService;
     private final SalesforceMetadataService metadataService;
     private final SalesforcePartnerService partnerService;
+    private final SalesforceOrgService orgService;
+
+    @GetMapping
+    public ResponseEntity<List<OrgResponseDTO>> getAllOrgs() {
+
+        List<OrgResponseDTO> response = orgService.getAllOrgs();
+
+        return ResponseEntity.status(200).body(response);
+
+    }
 
     /*@PostMapping("/init")
     public ResponseEntity<Void> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
