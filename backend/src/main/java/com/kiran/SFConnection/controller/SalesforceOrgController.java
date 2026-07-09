@@ -73,6 +73,15 @@ public class SalesforceOrgController {
 
     }*/
 
+    @DeleteMapping("/{orgName}")
+    public ResponseEntity<Void> unregisterOrg(@PathVariable String orgName) {
+
+        orgService.unregisterOrg(orgName);
+
+        return ResponseEntity.status(204).build();
+
+    }
+
     @GetMapping("/metadata/describe")
     public ResponseEntity<List<String>> describeMetadata(
             @RequestParam String orgName,
