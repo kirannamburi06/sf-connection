@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OrgService } from '../../services/org';
+import { computed } from '@angular/core';
 
 @Component({
   selector: 'app-org-register',
@@ -12,8 +13,10 @@ export class OrgRegister {
   private orgService = inject(OrgService);
 
   orgName = '';
-  orgType = 'DEV';
-  authEndpoint = 'https://login.salesforce.com';
+  orgType = signal('DEV');
+  authEndpoint = computed(() =>
+    this.orgType() === 'SANDBOX' ? 'https://test.salesforce.com' : 'https://login.salesforce.com',
+  );
   consumerKey = '';
   consumerSecret = '';
 
@@ -21,8 +24,8 @@ export class OrgRegister {
     this.orgService
       .registerOrg({
         orgName: this.orgName,
-        orgType: this.orgType,
-        authEndpoint: this.authEndpoint,
+        orgType: this.orgType(),
+        authEndpoint: this.authEndpoint(),
         consumerKey: this.consumerKey,
         consumerSecret: this.consumerSecret,
       })

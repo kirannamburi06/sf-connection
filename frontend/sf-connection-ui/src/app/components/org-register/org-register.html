@@ -9,7 +9,12 @@
 
     <div class="mb-2">
       <label class="form-label">Org Type</label>
-      <select class="form-select" [(ngModel)]="orgType" name="orgType">
+      <select
+        class="form-select"
+        [ngModel]="orgType()"
+        (ngModelChange)="orgType.set($event)"
+        name="orgType"
+      >
         <option value="DEV">DEV</option>
         <option value="SANDBOX">SANDBOX</option>
         <option value="PRODUCTION">PRODUCTION</option>
@@ -18,7 +23,7 @@
 
     <div class="mb-2">
       <label class="form-label">Auth Endpoint</label>
-      <input class="form-control" [(ngModel)]="authEndpoint" name="authEndpoint" required />
+      <input class="form-control" [value]="authEndpoint()" readonly />
     </div>
 
     <div class="mb-2">
@@ -37,6 +42,6 @@
       />
     </div>
 
-    <button class="btn btn-primary w-100" type="submit">Connect to Salesforce</button>
+    <button class="btn btn-primary w-100" type="submit">Connect to Salesforce (OAuth)</button>
   </form>
 </div>
