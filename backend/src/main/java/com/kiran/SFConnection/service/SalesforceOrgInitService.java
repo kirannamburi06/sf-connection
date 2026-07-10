@@ -1,5 +1,6 @@
 package com.kiran.SFConnection.service;
 
+import com.kiran.SFConnection.config.SalesforceProperties;
 import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
 import com.kiran.SFConnection.entity.SalesforceOrg;
 import com.kiran.SFConnection.repository.SalesforceOrgRepository;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 public class SalesforceOrgInitService {
 
     private final SalesforceOrgRepository orgRepository;
+    private final SalesforceProperties salesforceProperties;
 
     private static final String REDIRECT_URI = "http://localhost:8080/oauth/callback";
 
@@ -22,13 +24,11 @@ public class SalesforceOrgInitService {
         org.setOrgName(dto.getOrgName());
         org.setOrgType(dto.getOrgType());
         org.setAuthEndpoint(dto.getAuthEndpoint());
-        org.setConsumerKey(dto.getConsumerKey());
-        org.setConsumerSecret(dto.getConsumerSecret());
         org.setStatus("PENDING");
 
         orgRepository.save(org);
 
-        return buildAuthorizeUrl(dto.getAuthEndpoint(), dto.getConsumerKey(), dto.getOrgName());
+        return buildAuthorizeUrl(dto.getAuthEndpoint(), salesforceProperties.getConsumerKey(), dto.getOrgName());
     }
 
     private String buildAuthorizeUrl(String authEndpoint, String consumerKey, String orgName) {

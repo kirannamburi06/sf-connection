@@ -26,22 +26,6 @@
       <input class="form-control" [value]="authEndpoint()" readonly />
     </div>
 
-    <div class="mb-2">
-      <label class="form-label">Consumer Key</label>
-      <input class="form-control" [(ngModel)]="consumerKey" name="consumerKey" required />
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Consumer Secret</label>
-      <input
-        class="form-control"
-        type="password"
-        [(ngModel)]="consumerSecret"
-        name="consumerSecret"
-        required
-      />
-    </div>
-
     <button class="btn btn-primary w-100" type="submit">Connect to Salesforce (OAuth)</button>
   </form>
 </div>

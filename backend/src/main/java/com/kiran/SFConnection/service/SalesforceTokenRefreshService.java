@@ -1,5 +1,6 @@
 package com.kiran.SFConnection.service;
 
+import com.kiran.SFConnection.config.SalesforceProperties;
 import com.kiran.SFConnection.entity.SalesforceOrg;
 import com.kiran.SFConnection.repository.SalesforceOrgRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class SalesforceTokenRefreshService {
 
     private final WebClient webClient = WebClient.create();
     private final SalesforceOrgRepository orgRepository;
+    private final SalesforceProperties salesforceProperties;
 
     public String getAccessToken(SalesforceOrg salesforceOrg) {
 
@@ -26,8 +28,8 @@ public class SalesforceTokenRefreshService {
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
 
         formData.add("grant_type", "refresh_token");
-        formData.add("client_id", salesforceOrg.getConsumerKey());
-        formData.add("client_secret", salesforceOrg.getConsumerSecret());
+        formData.add("client_id", salesforceProperties.getConsumerKey());
+        formData.add("client_secret", salesforceProperties.getConsumerSecret());
         formData.add("refresh_token", salesforceOrg.getRefreshToken());
 
         Map response = webClient.post()

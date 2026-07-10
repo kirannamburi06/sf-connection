@@ -12,6 +12,7 @@ import com.kiran.SFConnection.service.SalesforcePartnerService;
 import com.sforce.soap.metadata.DescribeMetadataObject;
 import com.sforce.soap.metadata.DescribeMetadataResult;
 import com.sforce.ws.ConnectionException;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -41,7 +42,9 @@ public class SalesforceOrgController {
     }
 
     @PostMapping("/init")
-    public ResponseEntity<AuthorizationURLResponseDTO> initRegistration(@RequestBody OrgRegistrationRequestDTO dto) {
+    public ResponseEntity<AuthorizationURLResponseDTO> initRegistration(
+            @Valid @RequestBody OrgRegistrationRequestDTO dto
+    ) {
         String authorizeUrl = orgInitService.initiateRegistration(dto);
 
         return ResponseEntity.status(200).body(

@@ -20,8 +20,6 @@ public class SalesforceOrg {
     private String orgName;
     private OrgType orgType;
     private String authEndpoint;
-    private String consumerKey;
-    private String consumerSecret;
     private String refreshToken;
     private String instanceUrl;
     private String status;

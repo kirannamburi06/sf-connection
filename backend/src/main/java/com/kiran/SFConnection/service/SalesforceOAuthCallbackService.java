@@ -1,5 +1,6 @@
 package com.kiran.SFConnection.service;
 
+import com.kiran.SFConnection.config.SalesforceProperties;
 import com.kiran.SFConnection.entity.SalesforceOrg;
 import com.kiran.SFConnection.repository.SalesforceOrgRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class SalesforceOAuthCallbackService {
 
     private final WebClient webClient = WebClient.create();
     private final SalesforceOrgRepository orgRepository;
+    private final SalesforceProperties salesforceProperties;
 
     private static final String REDIRECT_URI = "http://localhost:8080/oauth/callback";
 
@@ -41,8 +43,8 @@ public class SalesforceOAuthCallbackService {
 
         formData.add("grant_type", "authorization_code");
         formData.add("code", code);
-        formData.add("client_id", org.getConsumerKey());
-        formData.add("client_secret", org.getConsumerSecret());
+        formData.add("client_id", salesforceProperties.getConsumerKey());
+        formData.add("client_secret", salesforceProperties.getConsumerSecret());
         formData.add("redirect_uri", REDIRECT_URI);
 
         try {

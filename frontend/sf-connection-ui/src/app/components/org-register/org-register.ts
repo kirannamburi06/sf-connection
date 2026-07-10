@@ -17,8 +17,6 @@ export class OrgRegister {
   authEndpoint = computed(() =>
     this.orgType() === 'SANDBOX' ? 'https://test.salesforce.com' : 'https://login.salesforce.com',
   );
-  consumerKey = '';
-  consumerSecret = '';
 
   submit(): void {
     this.orgService
@@ -26,8 +24,6 @@ export class OrgRegister {
         orgName: this.orgName,
         orgType: this.orgType(),
         authEndpoint: this.authEndpoint(),
-        consumerKey: this.consumerKey,
-        consumerSecret: this.consumerSecret,
       })
       .subscribe({
         next: (response) => {
@@ -35,6 +31,8 @@ export class OrgRegister {
         },
         error: (err) => {
           console.error('Registration failed', err);
+          const message = 'Registration failed. Please try again.';
+          alert(message);
         },
       });
   }
