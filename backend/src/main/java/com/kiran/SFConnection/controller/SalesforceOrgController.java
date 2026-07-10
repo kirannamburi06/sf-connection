@@ -1,9 +1,7 @@
 package com.kiran.SFConnection.controller;
 
-import com.kiran.SFConnection.dto.AuthorizationURLResponseDTO;
-import com.kiran.SFConnection.dto.ContactResponseDTO;
-import com.kiran.SFConnection.dto.OrgRegistrationRequestDTO;
-import com.kiran.SFConnection.dto.OrgResponseDTO;
+import com.kiran.SFConnection.dto.*;
+import com.kiran.SFConnection.entity.MetadataComponent;
 import com.kiran.SFConnection.enums.OrgType;
 import com.kiran.SFConnection.service.SalesforceMetadataService;
 import com.kiran.SFConnection.service.SalesforceOrgInitService;
@@ -11,9 +9,11 @@ import com.kiran.SFConnection.service.SalesforceOrgService;
 import com.kiran.SFConnection.service.SalesforcePartnerService;
 import com.sforce.soap.metadata.DescribeMetadataObject;
 import com.sforce.soap.metadata.DescribeMetadataResult;
+import com.sforce.soap.metadata.FileProperties;
 import com.sforce.ws.ConnectionException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -98,6 +98,31 @@ public class SalesforceOrgController {
                 .toList();
 
         return ResponseEntity.status(200).body(response);
+
+    }
+
+    @GetMapping("/{orgName}/metadata/{type}/components")
+    public Page<MetadataComponent> listComponents(
+            @PathVariable String orgName,
+            @PathVariable String type,
+            @RequestParam String apiVersion,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) throws ConnectionException {
+
+        return metadataService.getComponents(orgName, type, apiVersion, page, size);
+
+    }
+
+    @PostMapping("/{orgName}/metadata/{type}/sync")
+    public ResponseEntity<Void> refreshComponents(
+            @PathVariable String orgName,
+            @PathVariable String type,
+            @RequestParam String apiVersion
+    ) throws ConnectionException {
+
+        metadataService.syncComponents(orgName, type, apiVersion);
+        return ResponseEntity.noContent().build();
 
     }
 

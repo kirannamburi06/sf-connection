@@ -37,6 +37,7 @@ public class SalesforceOrgInitService {
                 + "?response_type=code"
                 + "&client_id=" + consumerKey
                 + "&redirect_uri=" + REDIRECT_URI
+                + "&prompt=login"
                 + "&state=" + orgName;
     }
 }

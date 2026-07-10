@@ -11,7 +11,9 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.time.Instant;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 @RequiredArgsConstructor
@@ -19,20 +21,31 @@ public class SalesforceTokenRefreshService {
 
     private final WebClient webClient = WebClient.create();
     private final SalesforceOrgRepository orgRepository;
-    private final SalesforceAppProperties salesforceProperties;
+    private final Map<String, CachedToken> tokenCache = new ConcurrentHashMap<>();
+    private final SalesforceAppProperties salesforceAppProperties;
 
-    public String getAccessToken(SalesforceOrg salesforceOrg) {
+    private record CachedToken(String accessToken, Instant expiresAt) {}
 
+    public synchronized String getAccessToken(SalesforceOrg org) {
+        CachedToken cached = tokenCache.get(org.getOrgName());
+        if (cached != null && Instant.now().isBefore(cached.expiresAt())) {
+            return cached.accessToken();
+        }
 
+        String newAccessToken = exchangeRefreshToken(org);
+        tokenCache.put(org.getOrgName(), new CachedToken(newAccessToken, Instant.now().plusSeconds(1800)));
+        return newAccessToken;
+    }
+
+    private String exchangeRefreshToken(SalesforceOrg org) {
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
-
         formData.add("grant_type", "refresh_token");
-        formData.add("client_id", salesforceProperties.getConsumerKey());
-        formData.add("client_secret", salesforceProperties.getConsumerSecret());
-        formData.add("refresh_token", salesforceOrg.getRefreshToken());
+        formData.add("client_id", salesforceAppProperties.getConsumerKey());
+        formData.add("client_secret", salesforceAppProperties.getConsumerSecret());
+        formData.add("refresh_token", org.getRefreshToken());
 
         Map response = webClient.post()
-                .uri(salesforceOrg.getAuthEndpoint() + "/services/oauth2/token")
+                .uri(org.getAuthEndpoint() + "/services/oauth2/token")
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                 .body(BodyInserters.fromFormData(formData))
                 .retrieve()
@@ -40,15 +53,11 @@ public class SalesforceTokenRefreshService {
                 .block();
 
         String newRefreshToken = (String) response.get("refresh_token");
-
-        if (newRefreshToken != null && !newRefreshToken.equals(salesforceOrg.getRefreshToken())) {
-            salesforceOrg.setRefreshToken(newRefreshToken);
-            orgRepository.save(salesforceOrg);
+        if (newRefreshToken != null && !newRefreshToken.equals(org.getRefreshToken())) {
+            org.setRefreshToken(newRefreshToken);
+            orgRepository.save(org);
         }
 
         return (String) response.get("access_token");
-
-
     }
-
 }
