@@ -74,6 +74,7 @@
               <tr>
                 <th>Name</th>
                 <th>Last Modified</th>
+                <th>Modified By</th>
               </tr>
             </thead>
             <tbody>
@@ -81,6 +82,7 @@
                 <tr>
                   <td>{{ c.fullName }}</td>
                   <td>{{ c.lastModifiedDate }}</td>
+                  <td>{{ c.lastModifiedByName || 'Unknown' }}</td>
                 </tr>
               }
             </tbody>

@@ -8,6 +8,7 @@ import { getFriendlyHttpErrorMessage } from '../../utils/http-error-message';
 interface MetadataComponent {
   fullName: string;
   lastModifiedDate: string | null;
+  lastModifiedByName: string | null;
 }
 
 interface PageResponse<T> {
