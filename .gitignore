@@ -60,3 +60,5 @@ backend/.env
 
 .DS_Store
 Thumbs.db
+
+backend/src/main/java/com/kiran/SFConnection/utils/EncryptionKeyGenerator.java
