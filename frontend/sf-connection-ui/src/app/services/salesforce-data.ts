@@ -13,4 +13,23 @@ export class SalesforceDataService {
       `${this.baseUrl}/metadata/describe?orgName=${orgName}&apiVersion=${apiVersion}`,
     );
   }
+
+  listComponents(
+    orgName: string,
+    type: string,
+    apiVersion: string,
+    page: number,
+    size: number,
+  ): Observable<any> {
+    return this.http.get<any>(
+      `${this.baseUrl}/${orgName}/metadata/${type}/components?apiVersion=${apiVersion}&page=${page}&size=${size}`,
+    );
+  }
+
+  syncComponents(orgName: string, type: string, apiVersion: string): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/${orgName}/metadata/${type}/sync?apiVersion=${apiVersion}`,
+      {},
+    );
+  }
 }

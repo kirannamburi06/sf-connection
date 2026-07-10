@@ -1,0 +1,5 @@
+.list-group-item.active {
+  background-color: #198754;
+  border-color: #198754;
+  color: white;
+}

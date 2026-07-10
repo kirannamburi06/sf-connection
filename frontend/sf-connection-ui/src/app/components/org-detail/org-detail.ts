@@ -1,12 +1,24 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { SalesforceDataService } from '../../services/salesforce-data';
+import { FormsModule } from '@angular/forms';
+
+interface MetadataComponent {
+  fullName: string;
+  lastModifiedDate: string | null;
+}
+
+interface PageResponse<T> {
+  content: T[];
+  number: number;
+  totalPages: number;
+}
 
 @Component({
   selector: 'app-org-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './org-detail.html',
 })
 export class OrgDetail implements OnInit {
@@ -16,6 +28,28 @@ export class OrgDetail implements OnInit {
   orgName = this.route.snapshot.paramMap.get('orgName')!;
   metadataTypes = signal<string[]>([]);
   loading = signal(false);
+
+  selectedType = signal<string | null>(null);
+  components = signal<MetadataComponent[]>([]);
+  componentsLoading = signal(false);
+
+  currentPage = signal(0);
+  totalPages = signal(0);
+  pageSize = signal(20);
+
+  searchTerm = signal('');
+
+  filteredTypes = computed(() =>
+    this.metadataTypes().filter((type) =>
+      type.toLowerCase().includes(this.searchTerm().toLowerCase()),
+    ),
+  );
+
+  onPageSizeChange(newSize: number): void {
+    this.pageSize.set(newSize);
+    this.currentPage.set(0);
+    this.fetchComponents();
+  }
 
   ngOnInit(): void {
     this.loadMetadata();
@@ -29,6 +63,66 @@ export class OrgDetail implements OnInit {
         this.loading.set(false);
       },
       error: () => this.loading.set(false),
+    });
+  }
+
+  selectType(type: string): void {
+    this.selectedType.set(type);
+    this.currentPage.set(0);
+    this.fetchComponents();
+  }
+
+  fetchComponents(): void {
+    const type = this.selectedType();
+
+    if (!type) {
+      this.components.set([]);
+      this.totalPages.set(0);
+      return;
+    }
+
+    this.componentsLoading.set(true);
+    this.dataService
+      .listComponents(this.orgName, type, '67.0', this.currentPage(), this.pageSize())
+      .subscribe({
+        next: (page: PageResponse<MetadataComponent>) => {
+          this.components.set(page.content ?? []);
+          this.currentPage.set(page.number ?? 0);
+          this.totalPages.set(page.totalPages ?? 0);
+          this.componentsLoading.set(false);
+        },
+        error: () => {
+          this.components.set([]);
+          this.totalPages.set(0);
+          this.componentsLoading.set(false);
+        },
+      });
+  }
+
+  nextPage(): void {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.update((p) => p + 1);
+      this.fetchComponents();
+    }
+  }
+
+  previousPage(): void {
+    if (this.currentPage() > 0) {
+      this.currentPage.update((p) => p - 1);
+      this.fetchComponents();
+    }
+  }
+
+  refresh(): void {
+    const type = this.selectedType();
+
+    if (!type) {
+      return;
+    }
+
+    this.dataService.syncComponents(this.orgName, type, '67.0').subscribe(() => {
+      this.currentPage.set(0);
+      this.fetchComponents();
     });
   }
 }

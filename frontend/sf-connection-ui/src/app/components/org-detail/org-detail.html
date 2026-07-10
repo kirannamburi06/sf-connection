@@ -1,13 +1,81 @@
 <div class="container mt-4">
   <h4>{{ orgName }} — Metadata Types</h4>
+  <div class="row">
+    <div class="col-4">
+      <input
+        class="form-control form-control-sm mb-2"
+        placeholder="Search metadata types..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+      />
+      <ul class="list-group">
+        @for (type of filteredTypes(); track type) {
+          <li
+            class="list-group-item"
+            style="cursor: pointer"
+            [class.active]="selectedType() === type"
+            (click)="selectType(type)"
+          >
+            {{ type }}
+          </li>
+        } @empty {
+          <li class="list-group-item text-muted">No metadata types found.</li>
+        }
+      </ul>
+    </div>
 
-  @if (loading()) {
-    <p>Loading...</p>
-  } @else {
-    <ul class="list-group">
-      @for (type of metadataTypes(); track type) {
-        <li class="list-group-item">{{ type }}</li>
+    <div class="col-8">
+      @if (loading()) {
+        <p>Loading...</p>
+      } @else if (selectedType()) {
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="mb-0">{{ selectedType() }} Components</h6>
+          <button class="btn btn-sm btn-outline-primary" (click)="refresh()">↻ Refresh</button>
+        </div>
+
+        @if (componentsLoading()) {
+          <p>Loading components...</p>
+        } @else if (components().length === 0) {
+          <p class="text-muted">No components found.</p>
+        } @else {
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Last Modified</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of components(); track c.fullName) {
+                <tr>
+                  <td>{{ c.fullName }}</td>
+                  <td>{{ c.lastModifiedDate }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              [disabled]="currentPage() === 0"
+              (click)="previousPage()"
+            >
+              Previous
+            </button>
+            <span>Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              [disabled]="currentPage() >= totalPages() - 1"
+              (click)="nextPage()"
+            >
+              Next
+            </button>
+          </div>
+        }
+      } @else {
+        <p class="text-muted">Select a metadata type to view its components.</p>
       }
-    </ul>
-  }
+    </div>
+  </div>
 </div>
