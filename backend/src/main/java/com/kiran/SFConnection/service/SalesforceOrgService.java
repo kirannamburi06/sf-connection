@@ -34,7 +34,7 @@ public class SalesforceOrgService {
     public void unregisterOrg(String orgName) {
 
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
-                .orElseThrow(() -> new RuntimeException("Org not found: " + orgName));
+                .orElseThrow(() -> new RuntimeException("The requested org could not be found."));
 
         if(org.getStatus().equals("CONNECTED")) {
             revokeToken(org);

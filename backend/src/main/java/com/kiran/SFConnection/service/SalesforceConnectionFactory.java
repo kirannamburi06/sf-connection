@@ -19,7 +19,7 @@ public class SalesforceConnectionFactory {
     public PartnerConnection getPartnerConnection(String orgName) throws ConnectionException {
 
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
-                .orElseThrow(() -> new RuntimeException("Org not registered"));
+                .orElseThrow(() -> new RuntimeException("The requested org could not be found."));
 
         String accessToken = tokenRefreshService.getAccessToken(org);
 
@@ -35,7 +35,7 @@ public class SalesforceConnectionFactory {
     public MetadataConnection getMetadataConnection(String orgName) throws ConnectionException {
 
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
-                .orElseThrow(() -> new RuntimeException("Org not registered"));
+                .orElseThrow(() -> new RuntimeException("The requested org could not be found."));
 
         String accessToken = tokenRefreshService.getAccessToken(org);
 

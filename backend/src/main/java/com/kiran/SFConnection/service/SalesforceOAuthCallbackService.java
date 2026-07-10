@@ -11,11 +11,13 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SalesforceOAuthCallbackService {
 
     private final WebClient webClient = WebClient.create();
@@ -26,7 +28,7 @@ public class SalesforceOAuthCallbackService {
 
     public void completeRegistration(String code, String orgName) {
         SalesforceOrg org = orgRepository.findByOrgName(orgName)
-                .orElseThrow(() -> new RuntimeException("No pending org found: " + orgName));
+                .orElseThrow(() -> new RuntimeException("The registration could not be completed because the org is no longer pending."));
 
         Map response = exchangeCodeForTokens(code, org);
 
@@ -56,7 +58,7 @@ public class SalesforceOAuthCallbackService {
                     .bodyToMono(Map.class)
                     .block();
         } catch (WebClientResponseException e) {
-            System.out.println("SALESFORCE ERROR BODY: " + e.getResponseBodyAsString());
+            log.warn("Salesforce token exchange failed with status {}", e.getStatusCode());
             throw e;
         }
     }
