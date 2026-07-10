@@ -4,39 +4,51 @@
     <a routerLink="/register" class="btn btn-primary btn-sm">+ Register Org</a>
   </div>
 
-  <table class="table table-bordered table-sm">
-    <thead class="table-light">
-      <tr>
-        <th>Name</th>
-        <th>Type</th>
-        <th>Status</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (org of orgs(); track org.id) {
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <p>Loading orgs...</p>
+  } @else if (orgs().length === 0) {
+    <p class="text-muted">No orgs have been registered yet.</p>
+  } @else {
+    <table class="table table-bordered table-sm">
+      <thead class="table-light">
         <tr>
-          <td>{{ org.orgName }}</td>
-          <td>{{ org.orgType }}</td>
-          <td>
-            <span
-              class="badge"
-              [class.bg-success]="org.status === 'CONNECTED'"
-              [class.bg-warning]="org.status === 'PENDING'"
-            >
-              {{ org.status }}
-            </span>
-          </td>
-          <td>
-            <a [routerLink]="['/orgs', org.orgName]" class="btn btn-outline-secondary btn-sm"
-              >Metadata</a
-            >
-            <button class="btn btn-outline-danger btn-sm ms-1" (click)="unregister(org.orgName)">
-              Unregister
-            </button>
-          </td>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Actions</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (org of orgs(); track org.id) {
+          <tr>
+            <td>{{ org.orgName }}</td>
+            <td>{{ org.orgType }}</td>
+            <td>
+              <span
+                class="badge"
+                [class.bg-success]="org.status === 'CONNECTED'"
+                [class.bg-warning]="org.status === 'PENDING'"
+              >
+                {{ org.status }}
+              </span>
+            </td>
+            <td>
+              <a [routerLink]="['/orgs', org.orgName]" class="btn btn-outline-secondary btn-sm"
+                >Metadata</a
+              >
+              <button class="btn btn-outline-danger btn-sm ms-1" (click)="unregister(org.orgName)">
+                Unregister
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
 </div>

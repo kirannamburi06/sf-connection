@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { SalesforceDataService } from '../../services/salesforce-data';
 import { FormsModule } from '@angular/forms';
+import { getFriendlyHttpErrorMessage } from '../../utils/http-error-message';
 
 interface MetadataComponent {
   fullName: string;
@@ -28,10 +29,12 @@ export class OrgDetail implements OnInit {
   orgName = this.route.snapshot.paramMap.get('orgName')!;
   metadataTypes = signal<string[]>([]);
   loading = signal(false);
+  metadataError = signal<string | null>(null);
 
   selectedType = signal<string | null>(null);
   components = signal<MetadataComponent[]>([]);
   componentsLoading = signal(false);
+  componentsError = signal<string | null>(null);
 
   currentPage = signal(0);
   totalPages = signal(0);
@@ -57,18 +60,29 @@ export class OrgDetail implements OnInit {
 
   loadMetadata(): void {
     this.loading.set(true);
+    this.metadataError.set(null);
     this.dataService.describeMetadata(this.orgName, '67.0').subscribe({
       next: (data) => {
         this.metadataTypes.set(data);
         this.loading.set(false);
       },
-      error: () => this.loading.set(false),
+      error: (error) => {
+        this.metadataTypes.set([]);
+        this.metadataError.set(
+          getFriendlyHttpErrorMessage(
+            error,
+            'We could not load the metadata types for this org. Please try again.',
+          ),
+        );
+        this.loading.set(false);
+      },
     });
   }
 
   selectType(type: string): void {
     this.selectedType.set(type);
     this.currentPage.set(0);
+    this.componentsError.set(null);
     this.fetchComponents();
   }
 
@@ -82,6 +96,7 @@ export class OrgDetail implements OnInit {
     }
 
     this.componentsLoading.set(true);
+    this.componentsError.set(null);
     this.dataService
       .listComponents(this.orgName, type, '67.0', this.currentPage(), this.pageSize())
       .subscribe({
@@ -91,9 +106,15 @@ export class OrgDetail implements OnInit {
           this.totalPages.set(page.totalPages ?? 0);
           this.componentsLoading.set(false);
         },
-        error: () => {
+        error: (error) => {
           this.components.set([]);
           this.totalPages.set(0);
+          this.componentsError.set(
+            getFriendlyHttpErrorMessage(
+              error,
+              'We could not load the components for this metadata type. Please try again.',
+            ),
+          );
           this.componentsLoading.set(false);
         },
       });

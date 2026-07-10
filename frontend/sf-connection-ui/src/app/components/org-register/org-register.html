@@ -1,6 +1,12 @@
 <div class="container mt-4" style="max-width: 500px">
   <h4 class="mb-3">Register Org</h4>
 
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
   <form (ngSubmit)="submit()">
     <div class="mb-2">
       <label class="form-label">Org Name</label>
@@ -26,6 +32,8 @@
       <input class="form-control" [value]="authEndpoint()" readonly />
     </div>
 
-    <button class="btn btn-primary w-100" type="submit">Connect to Salesforce (OAuth)</button>
+    <button class="btn btn-primary w-100" type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Connecting...' : 'Connect to Salesforce (OAuth)' }}
+    </button>
   </form>
 </div>
