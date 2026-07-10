@@ -1,6 +1,6 @@
 package com.kiran.SFConnection.service;
 
-import com.kiran.SFConnection.config.SalesforceProperties;
+import com.kiran.SFConnection.config.SalesforceAppProperties;
 import com.kiran.SFConnection.entity.SalesforceOrg;
 import com.kiran.SFConnection.repository.SalesforceOrgRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +10,6 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import java.util.Map;
 
@@ -20,7 +19,7 @@ public class SalesforceTokenRefreshService {
 
     private final WebClient webClient = WebClient.create();
     private final SalesforceOrgRepository orgRepository;
-    private final SalesforceProperties salesforceProperties;
+    private final SalesforceAppProperties salesforceProperties;
 
     public String getAccessToken(SalesforceOrg salesforceOrg) {
 

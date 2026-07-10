@@ -6,10 +6,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConfigurationProperties(prefix = "salesforce.app")
+@ConfigurationProperties(prefix = "salesforce.encryption")
 @Getter
 @Setter
-public class SalesforceProperties {
-    private String consumerKey;
-    private String consumerSecret;
+public class EncryptionProperties {
+
+    private String secretKey;
+
 }
+

@@ -1,5 +1,6 @@
 package com.kiran.SFConnection.entity;
 
+import com.kiran.SFConnection.converter.EncryptedStringConverter;
 import com.kiran.SFConnection.enums.OrgType;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -20,7 +21,11 @@ public class SalesforceOrg {
     private String orgName;
     private OrgType orgType;
     private String authEndpoint;
+
+    @Convert(converter = EncryptedStringConverter.class)
     private String refreshToken;
+
     private String instanceUrl;
     private String status;
+
 }

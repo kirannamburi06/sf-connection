@@ -3,9 +3,9 @@ spring:
     name: SFConnection
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/sf_conn
-    username: postgres
-    password: postgres
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -23,3 +23,5 @@ salesforce:
   app:
     consumer-key: ${CONSUMER_KEY}
     consumer-secret: ${CONSUMER_SECRET}
+  encryption:
+    secret-key: ${SF_ENCRYPTION_KEY}

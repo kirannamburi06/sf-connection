@@ -1,6 +1,6 @@
 package com.kiran.SFConnection.service;
 
-import com.kiran.SFConnection.config.SalesforceProperties;
+import com.kiran.SFConnection.config.SalesforceAppProperties;
 import com.kiran.SFConnection.entity.SalesforceOrg;
 import com.kiran.SFConnection.repository.SalesforceOrgRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +20,7 @@ public class SalesforceOAuthCallbackService {
 
     private final WebClient webClient = WebClient.create();
     private final SalesforceOrgRepository orgRepository;
-    private final SalesforceProperties salesforceProperties;
+    private final SalesforceAppProperties salesforceProperties;
 
     private static final String REDIRECT_URI = "http://localhost:8080/oauth/callback";
 
