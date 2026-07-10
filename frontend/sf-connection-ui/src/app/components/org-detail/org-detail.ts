@@ -13,6 +13,7 @@ interface MetadataComponent {
 interface PageResponse<T> {
   content: T[];
   number: number;
+  totalElements: number;
   totalPages: number;
 }
 
@@ -38,6 +39,7 @@ export class OrgDetail implements OnInit {
 
   currentPage = signal(0);
   totalPages = signal(0);
+  totalElements = signal(0);
   pageSize = signal(20);
 
   searchTerm = signal('');
@@ -92,6 +94,7 @@ export class OrgDetail implements OnInit {
     if (!type) {
       this.components.set([]);
       this.totalPages.set(0);
+      this.totalElements.set(0);
       return;
     }
 
@@ -103,12 +106,14 @@ export class OrgDetail implements OnInit {
         next: (page: PageResponse<MetadataComponent>) => {
           this.components.set(page.content ?? []);
           this.currentPage.set(page.number ?? 0);
+          this.totalElements.set(page.totalElements ?? 0);
           this.totalPages.set(page.totalPages ?? 0);
           this.componentsLoading.set(false);
         },
         error: (error) => {
           this.components.set([]);
           this.totalPages.set(0);
+          this.totalElements.set(0);
           this.componentsError.set(
             getFriendlyHttpErrorMessage(
               error,

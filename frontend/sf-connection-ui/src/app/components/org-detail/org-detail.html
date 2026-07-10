@@ -50,6 +50,25 @@
         } @else if (components().length === 0) {
           <p class="text-muted">No components found.</p>
         } @else {
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <label for="page-size" class="form-label mb-0">Items per page</label>
+              <select
+                id="page-size"
+                class="form-select form-select-sm"
+                style="width: auto"
+                [ngModel]="pageSize()"
+                (ngModelChange)="onPageSizeChange($event)"
+              >
+                <option [value]="10">10</option>
+                <option [value]="20">20</option>
+                <option [value]="50">50</option>
+                <option [value]="100">100</option>
+              </select>
+            </div>
+            <span class="text-muted">Total elements: {{ totalElements() }}</span>
+          </div>
+
           <table class="table table-sm table-bordered">
             <thead>
               <tr>
